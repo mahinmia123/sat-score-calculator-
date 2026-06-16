@@ -1,0 +1,6 @@
+# Allow indexing by all standard web search crawlers
+User-agent: *
+Allow: /
+
+# Reference search engine sitemap location
+Sitemap: https://freesatcalculator.com/sitemap.xml

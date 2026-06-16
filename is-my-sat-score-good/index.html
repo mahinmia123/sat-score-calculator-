@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is My SAT Score Good? 2026 Score Ranges for Top Colleges</title>
+  <meta name="description" content="Find out if your SAT score is good for admissions in 2026. Explore the 25th-75th percentile SAT score ranges for over 50+ top universities in the US.">
+  <link rel="canonical" href="https://freesatcalculator.com/is-my-sat-score-good/">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --bg: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --green: #10B981;
+      --emerald: #059669;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #F8FAFC;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 600px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Hero / Intro Styles */
+    .hero {
+      text-align: center;
+      margin: 1.5rem 0 2rem 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Card Styles */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (min-width: 600px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+    
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #111827;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    /* Form components */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+      color: #374151;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Result Badge / Big display */
+    .result-container {
+      text-align: center;
+      padding: 2rem;
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      margin-top: 1.5rem;
+    }
+    
+    .result-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .result-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    /* College Matching Lists */
+    .matching-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    
+    @media (min-width: 600px) {
+      .matching-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .matching-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background-color: #FFF;
+    }
+    
+    .matching-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .matching-list {
+      list-style-type: none;
+      font-size: 0.875rem;
+      color: #4B5563;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    
+    .matching-school-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #F3F4F6;
+      padding-bottom: 0.25rem;
+    }
+    
+    /* Tables scroll utility */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    th {
+      background-color: #F9FAFB;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    tr:hover td {
+      background-color: #F8FAFC;
+    }
+    
+    /* Footer Styles */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F9FAFB;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #9CA3AF;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/">Free SAT Calculator</a>
+      </div>
+      <nav id="nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/" class="active">Is My Score Good?</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="hero">
+      <h1>Is My SAT Score Good? Score Ranges for 50+ Colleges</h1>
+      <p>Analyze how your score ranks against the 25th to 75th percentile ranges for fifty of the most selective colleges and universities nationally.</p>
+    </div>
+
+    <!-- College Matching Card -->
+    <div class="card">
+      <h2>Interactive College Matcher Tool</h2>
+      
+      <div class="form-group" style="text-align: center; max-width: 320px; margin: 0 auto 1.5rem auto;">
+        <label for="collegeScoreInput">Enter your target or actual SAT score:</label>
+        <input type="number" id="collegeScoreInput" class="form-control" style="font-size: 1.5rem; font-weight: 700; text-align: center; margin-top: 0.5rem;" min="400" max="1600" value="1350" step="10" oninput="matchColleges()">
+      </div>
+
+      <div class="result-container" style="padding: 1.5rem; background-color: #F8FAFC; border-radius: 8px;">
+        <div class="result-label">Competitive Position Analytics</div>
+        <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-top: 5px;">
+          SAT Score: <span id="currentScoreLabel">1350</span>
+        </div>
+
+        <div class="matching-cols">
+          <!-- Targets/Reaches Column -->
+          <div class="matching-box">
+            <div class="matching-title" style="color: var(--emerald);">
+              <span style="font-size: 1.25rem;">✓</span> Competitive Safe / Target Tiers
+            </div>
+            <p style="font-size: 0.78rem; text-align: left; color: var(--muted); margin-bottom: 0.5rem;">
+              You are above the 50th or 75th percentile here. Excellent odds:
+            </p>
+            <ul class="matching-list" id="collegesSafe">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+
+          <!-- Reach Column -->
+          <div class="matching-box">
+            <div class="matching-title" style="color: #D97706;">
+              <span style="font-size: 1.25rem;">✦</span> Stretch / Reach Tiers
+            </div>
+            <p style="font-size: 0.78rem; text-align: left; color: var(--muted); margin-bottom: 0.5rem;">
+              You are below the 50th percentile rank, but still viable:
+            </p>
+            <ul class="matching-list" id="collegesReach">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Score Map Table -->
+    <div class="card">
+      <h2>National 25th–75th Percentile Database (2026 Admissions)</h2>
+      <p style="color: #4B5563; font-size: 0.95rem; margin-bottom: 1rem;">
+        Admissions officers publish 25th and 75th percentile bounds for enrolled students. Scoring above the 75th percentile makes your application highly competitive.
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>School / Institution Name</th>
+              <th>25th Percentile</th>
+              <th>75th Percentile</th>
+              <th>Competitiveness Tier</th>
+            </tr>
+          </thead>
+          <tbody id="college-full-table">
+            <!-- Table rows will populate dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-percentile-calculator/">Percentile Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+        <a href="/digital-sat-scoring/">Digital SAT Scoring</a>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Free tools for SAT preparation. Not affiliated with College Board®.</p>
+      <p class="footer-text">© 2026 FreeSATCalculator.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Extensive list of colleges to keep page high quality and searchable
+    const collegeDataset = [
+      { name: "Massachusetts Institute of Technology (MIT)", p25: 1520, p75: 1580, tier: "Ivy League Equivalent" },
+      { name: "Harvard University", p25: 1500, p75: 1580, tier: "Ivy League" },
+      { name: "Yale University", p25: 1500, p75: 1580, tier: "Ivy League" },
+      { name: "California Institute of Technology (Caltech)", p25: 1530, p75: 1580, tier: "Ivy League Equivalent" },
+      { name: "Princeton University", p25: 1500, p75: 1580, tier: "Ivy League" },
+      { name: "Stanford University", p25: 1500, p75: 1570, tier: "Ivy League Equivalent" },
+      { name: "Columbia University", p25: 1490, p75: 1570, tier: "Ivy League" },
+      { name: "University of Chicago", p25: 1500, p75: 1570, tier: "Top 10 National" },
+      { name: "University of Pennsylvania", p25: 1480, p75: 1570, tier: "Ivy League" },
+      { name: "Brown University", p25: 1480, p75: 1570, tier: "Ivy League" },
+      { name: "Duke University", p25: 1475, p75: 1560, tier: "Top 15 National" },
+      { name: "Dartmouth College", p25: 1480, p75: 1560, tier: "Ivy League" },
+      { name: "Cornell University", p25: 1470, p75: 1560, tier: "Ivy League" },
+      { name: "Northwestern University", p25: 1460, p75: 1550, tier: "Top 15 National" },
+      { name: "Johns Hopkins University", p25: 1470, p75: 1550, tier: "Top 15 National" },
+      { name: "Vanderbilt University", p25: 1470, p75: 1560, tier: "Top 15 National" },
+      { name: "Rice University", p25: 1460, p75: 1560, tier: "Top 20 National" },
+      { name: "Georgetown University", p25: 1410, p75: 1540, tier: "Top 25 National" },
+      { name: "Carnegie Mellon University", p25: 1450, p75: 1540, tier: "Top 25 National" },
+      { name: "Washington University in St. Louis", p25: 1480, p75: 1550, tier: "Top 25 National" },
+      { name: "Emory University", p25: 1420, p75: 1520, tier: "Top 25 National" },
+      { name: "University of Notre Dame", p25: 1410, p75: 1530, tier: "Top 25 National" },
+      { name: "University of Southern California (USC)", p25: 1410, p75: 1510, tier: "Top 30 National" },
+      { name: "New York University (NYU)", p25: 1450, p75: 1540, tier: "Top 30 National" },
+      { name: "University of Virginia (UVA)", p25: 1390, p75: 1500, tier: "Highly Competitive State" },
+      { name: "University of Michigan", p25: 1355, p75: 1530, tier: "Highly Competitive State" },
+      { name: "University of North Carolina (UNC)", p25: 1370, p75: 1500, tier: "Highly Competitive State" },
+      { name: "Tufts University", p25: 1440, p75: 1520, tier: "Top 30 National" },
+      { name: "University of Florida", p25: 1300, p75: 1460, tier: "Top State University" },
+      { name: "Georgia Institute of Technology", p25: 1370, p75: 1510, tier: "Top State Technical" },
+      { name: "Boston University", p25: 1360, p75: 1490, tier: "Top 50 National" },
+      { name: "University of Texas at Austin (UT)", p25: 1240, p75: 1470, tier: "Top State University" },
+      { name: "Boston College", p25: 1420, p75: 1510, tier: "Top 50 National" },
+      { name: "University of Illinois Urbana-Champaign", p25: 1320, p75: 1490, tier: "Top State University" },
+      { name: "University of California, Irvine (UCI)", p25: 1195, p75: 1435, tier: "Top State University" },
+      { name: "University of California, San Diego (UCSD)", p25: 1240, p75: 1480, tier: "Top State University" },
+      { name: "Northeastern University", p25: 1430, p75: 1515, tier: "Top 50 National" },
+      { name: "University of Washington (Seattle)", p25: 1220, p75: 1440, tier: "Top State University" },
+      { name: "Ohio State University (OSU)", p25: 1250, p75: 1440, tier: "State Flagship" },
+      { name: "University of Maryland", p25: 1280, p75: 1460, tier: "State Flagship" },
+      { name: "University of Georgia", p25: 1220, p75: 1400, tier: "State Flagship" },
+      { name: "Penn State University", p25: 1160, p75: 1370, tier: "State Flagship" },
+      { name: "Rutgers University", p25: 1240, p75: 1450, tier: "State Flagship" },
+      { name: "Purdue University", p25: 1190, p75: 1410, tier: "State Flagship" },
+      { name: "Texas A&M University", p25: 1160, p75: 1380, tier: "State Flagship" },
+      { name: "Arizona State University (ASU)", p25: 1120, p75: 1360, tier: "State Flagship" },
+      { name: "Michigan State University (MSU)", p25: 1110, p75: 1320, tier: "State Flagship" },
+      { name: "Indiana University Bloomington", p25: 1160, p75: 1370, tier: "State Flagship" },
+      { name: "University of Arizona", p25: 1110, p75: 1350, tier: "State Flagship" },
+      { name: "University of Utah", p25: 1130, p75: 1350, tier: "State Flagship" }
+    ];
+
+    // Build static list once
+    function populateFullTable() {
+      const tbody = document.getElementById('college-full-table');
+      tbody.innerHTML = '';
+      collegeDataset.forEach(sch => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-weight: 600; color: #111827;">${sch.name}</td>
+          <td>${sch.p25}</td>
+          <td>${sch.p75}</td>
+          <td><span class="badge" style="background-color: #F1F5F9; color: #475569; margin-bottom: 0;">${sch.tier}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Dynamic filtering matching calculation
+    function matchColleges() {
+      let score = parseInt(document.getElementById('collegeScoreInput').value);
+      if (isNaN(score)) score = 1350;
+      if (score < 400) score = 400;
+      if (score > 1600) score = 1600;
+
+      document.getElementById('currentScoreLabel').innerText = score;
+
+      const safeUl = document.getElementById('collegesSafe');
+      const reachUl = document.getElementById('collegesReach');
+
+      safeUl.innerHTML = '';
+      reachUl.innerHTML = '';
+
+      let safeCount = 0;
+      let reachCount = 0;
+
+      // Classify the colleges list
+      for (let i = 0; i < collegeDataset.length; i++) {
+        const sch = collegeDataset[i];
+        
+        if (score >= sch.p25) {
+          if (safeCount < 5) {
+            const li = document.createElement('li');
+            li.className = 'matching-school-item';
+            li.innerHTML = `
+              <span>${sch.name.split(' (')[0]}</span>
+              <strong style="color: #059669;">25%: ${sch.p25}</strong>
+            `;
+            safeUl.appendChild(li);
+            safeCount++;
+          }
+        } else {
+          if (reachCount < 5) {
+            const li = document.createElement('li');
+            li.className = 'matching-school-item';
+            li.innerHTML = `
+              <span>${sch.name.split(' (')[0]}</span>
+              <strong style="color: #D97706;">75%: ${sch.p75}</strong>
+            `;
+            reachUl.appendChild(li);
+            reachCount++;
+          }
+        }
+      }
+
+      // Handle blank messages fallbacks
+      if (safeCount === 0) {
+        safeUl.innerHTML = '<li style="color: var(--muted); text-align: left; padding: 0.5rem 0;">A score of ' + score + ' represents a high reach for these selective institutions. Study hard!</li>';
+      }
+      if (reachCount === 0) {
+        reachUl.innerHTML = '<li style="color: var(--muted); text-align: left; padding: 0.5rem 0;">A score of ' + score + ' places you significantly above the 75th percentile of all colleges listed here! Excellent work.</li>';
+      }
+    }
+
+    // Initial runs
+    populateFullTable();
+    matchColleges();
+  </script>
+</body>
+</html>

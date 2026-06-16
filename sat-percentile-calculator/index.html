@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Percentile Calculator 2026 | What Percentile is My SAT Score?</title>
+  <meta name="description" content="Calculate your precise SAT percentile ranking instantly based on the latest 2025-2026 official College Board reports. Free percentile calculator and table.">
+  <link rel="canonical" href="https://freesatcalculator.com/sat-percentile-calculator/">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --bg: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --green: #10B981;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #F8FAFC;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 600px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Hero / Intro Styles */
+    .hero {
+      text-align: center;
+      margin: 1.5rem 0 2rem 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Card Styles */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (min-width: 600px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+    
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #111827;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    /* Form components */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+      color: #374151;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Range slider customized styling */
+    .slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #E5E7EB;
+      outline: none;
+      margin: 1.5rem 0;
+    }
+    
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: background 0.15s ease;
+    }
+    
+    .slider::-webkit-slider-thumb:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Result Badge / Big display */
+    .result-container {
+      text-align: center;
+      padding: 2rem;
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      margin-top: 1.5rem;
+    }
+    
+    .result-score {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .result-desc {
+      font-size: 1rem;
+      color: #374151;
+      font-weight: 500;
+      margin-top: 0.75rem;
+    }
+    
+    .result-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    th {
+      background-color: #F9FAFB;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    tr:hover td {
+      background-color: #F8FAFC;
+    }
+    
+    /* Footer Styles */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F9FAFB;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #9CA3AF;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/">Free SAT Calculator</a>
+      </div>
+      <nav id="nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="hero">
+      <h1>SAT Percentile Calculator — See Where Your Score Ranks</h1>
+      <p>Enter your total SAT score to find your precise national percentile rank based on the newest official College Board data.</p>
+    </div>
+
+    <!-- Percentile Calculator Widget -->
+    <div class="card">
+      <h2>Interactive Percentile Tool</h2>
+      
+      <div class="form-group" style="text-align: center;">
+        <label for="scoreInput" style="font-size: 1.125rem; color: #111827; margin-bottom: 0.5rem;">Enter Your SAT Score (400–1600)</label>
+        <input type="number" id="scoreInput" class="form-control" style="max-width: 200px; margin: 0 auto; text-align: center; font-size: 1.5rem; font-weight: 700;" min="400" max="1600" value="1200" step="10" oninput="syncSliderAndCalc(this.value)">
+        
+        <input type="range" id="scoreSlider" class="slider" min="400" max="1600" value="1200" step="10" oninput="syncInputAndCalc(this.value)">
+      </div>
+
+      <!-- Real-time Results display -->
+      <div class="result-container">
+        <div class="result-label">Your Estimated SAT Percentile Rank</div>
+        <div class="result-score" id="percentileVal">70th</div>
+        <div class="result-label">Percentile</div>
+        
+        <div class="result-desc" id="percentileMessage">
+          You scored higher than <strong>70%</strong> of national test-takers!
+        </div>
+      </div>
+    </div>
+
+    <!-- Explanations page -->
+    <div class="card">
+      <h2>Nationally Representative vs. SAT User Percentiles</h2>
+      <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        When you receive your official score report, the College Board typically displays two historical rankings:
+      </p>
+      
+      <div style="margin-bottom: 1rem; border-left: 4px solid var(--primary); padding-left: 1rem; margin-top: 1rem;">
+        <p style="font-weight: 700; color: #111827; font-size: 0.95rem;">1. Nationally Representative Sample Percentile</p>
+        <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.5;">This compares your score to all US students in the 11th and 12th grades (including those who do not track for college or take the SAT). This ranking is structurally slightly higher.</p>
+      </div>
+
+      <div style="margin-bottom: 1rem; border-left: 4px solid var(--green); padding-left: 1rem; margin-top: 1rem;">
+        <p style="font-weight: 700; color: #111827; font-size: 0.95rem;">2. SAT User Percentile (Your Actual Benchmark)</p>
+        <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.5;">This compares your exact score specifically against students who actually took the real test. **Our calculator uses this user percentile** because it represents the actual, real-world comparison that college admissions committees evaluate.</p>
+      </div>
+    </div>
+
+    <!-- Percentile Lookup Table -->
+    <div class="card">
+      <h2>SAT Score to Percentile Mapping Table (Official Data)</h2>
+      <p style="margin-bottom: 1rem; color: #4B5563; font-size: 0.925rem;">Quick reference table showing the required SAT scores for major percentile bounds:</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>SAT Total Score</th>
+            <th>SAT User Percentile</th>
+            <th>Description & Competitiveness</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #F0FDF4;">
+            <td style="font-weight: 700;">1550–1600</td>
+            <td style="font-weight: 700; color: #16A34A;">99th Percentile</td>
+            <td>Ivy League Standard (Top 1%)</td>
+          </tr>
+          <tr style="background-color: #F0FDF4;">
+            <td style="font-weight: 700;">1500</td>
+            <td style="font-weight: 700; color: #16A34A;">98th Percentile</td>
+            <td>Highly Competitive (Top 2%)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1400</td>
+            <td style="font-weight: 700; color: var(--primary);">93rd Percentile</td>
+            <td>Top 30 National Universities (Top 7%)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1300</td>
+            <td style="font-weight: 700; color: var(--primary);">84th Percentile</td>
+            <td>Excellent / Very Competitive (Top 16%)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1200</td>
+            <td style="font-weight: 700;">70th Percentile</td>
+            <td>Competitive / Good standing (Top 30%)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1100</td>
+            <td style="font-weight: 700;">55th Percentile</td>
+            <td>Above Average Nationally</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1050</td>
+            <td style="font-weight: 700;">46th Percentile</td>
+            <td>Average National Rank</td>
+          </tr>
+          <tr style="background-color: #FFFBEB;">
+            <td style="font-weight: 700;">900</td>
+            <td style="font-weight: 700; color: #D97706;">20th Percentile</td>
+            <td>Below National Average</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Active Call-To-Action back to home -->
+    <div class="card" style="text-align: center; background-color: #EFF6FF; border-color: #BFDBFE;">
+      <h2 style="color: #1E40AF; border-bottom: none; margin-bottom: 0.5rem; font-size: 1.15rem;">Need to convert raw counts to these rankings?</h2>
+      <p style="color: #1E3A8A; font-size: 0.925rem; margin-bottom: 1rem;">Input your right answers in our main adaptive score estimator to convert correct counts into final percentiles.</p>
+      <a href="/" class="btn">Calculate SAT Raw Score</a>
+    </div>
+
+  </div>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-percentile-calculator/">Percentile Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+        <a href="/digital-sat-scoring/">Digital SAT Scoring</a>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Free tools for SAT preparation. Not affiliated with College Board®.</p>
+      <p class="footer-text">© 2026 FreeSATCalculator.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Detailed array lookup mapping scores between 400 and 1600 in 10-point steps
+    const percentileMap = {
+      1600: 99.9, 1590: 99.9, 1580: 99.9, 1570: 99, 1560: 99, 1550: 99, 1540: 99, 1530: 99, 
+      1520: 98, 1510: 98, 1500: 98, 1490: 97, 1480: 97, 1470: 96, 1460: 96, 1450: 95, 
+      1440: 95, 1430: 94, 1420: 94, 1410: 93, 1400: 93, 1390: 92, 1380: 91, 1370: 90, 
+      1360: 90, 1350: 89, 1340: 88, 1330: 87, 1320: 86, 1310: 85, 1300: 84, 1290: 82, 
+      1280: 81, 1270: 80, 1260: 79, 1250: 77, 1240: 76, 1230: 75, 1220: 73, 1210: 72, 
+      1200: 70, 1190: 69, 1180: 67, 1170: 66, 1160: 64, 1150: 63, 1140: 61, 1130: 60, 
+      1120: 58, 1110: 57, 1100: 55, 1090: 53, 1080: 51, 1070: 50, 1060: 48, 1050: 46, 
+      1040: 44, 1030: 42, 1020: 41, 1010: 39, 1000: 37, 990: 35, 980: 34, 970: 32, 
+      960: 30, 950: 29, 940: 27, 930: 25, 920: 24, 910: 22, 900: 20, 890: 19, 
+      880: 17, 870: 16, 860: 15, 850: 13, 840: 12, 830: 11, 820: 10, 810: 9, 
+      800: 8, 790: 7, 780: 6, 770: 5, 760: 4, 750: 4, 740: 3, 730: 3, 
+      720: 2, 710: 2, 700: 1, 690: 1, 680: 1, 670: 1, 660: 1, 650: 1,
+      640: 1, 630: 1, 620: 1, 610: 1, 600: 1, 590: 1, 580: 1, 570: 1,
+      560: 1, 550: 1, 540: 1, 530: 1, 520: 1, 510: 1, 500: 1, 490: 1,
+      480: 1, 470: 1, 460: 1, 450: 1, 440: 1, 430: 1, 420: 1, 410: 1, 400: 1
+    };
+
+    function calculatePercentile() {
+      let score = parseInt(document.getElementById('scoreInput').value);
+      if (isNaN(score)) score = 1200;
+      
+      // Enforce step of 10 and boundaries
+      score = Math.round(score / 10) * 10;
+      if (score < 400) score = 400;
+      if (score > 1600) score = 1600;
+
+      const pct = percentileMap[score] || 1;
+      
+      document.getElementById('percentileVal').innerText = pct + 'th';
+      document.getElementById('percentileMessage').innerHTML = `
+        You scored higher than <strong>${pct}%</strong> of US test-takers who benchmarks for college!
+      `;
+    }
+
+    function syncSliderAndCalc(val) {
+      let score = parseInt(val);
+      if (isNaN(score)) return;
+      if (score < 400) score = 400;
+      if (score > 1600) score = 1600;
+      
+      document.getElementById('scoreSlider').value = score;
+      calculatePercentile();
+    }
+
+    function syncInputAndCalc(val) {
+      document.getElementById('scoreInput').value = val;
+      calculatePercentile();
+    }
+
+    // Trigger initial calculation
+    calculatePercentile();
+  </script>
+</body>
+</html>

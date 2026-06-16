@@ -1,0 +1,6 @@
+{
+  "name": "Free SAT Calculator",
+  "description": "Calculate your Digital SAT score instantly from raw scores, convert scores with tables, estimate percentiles, superscores, and target colleges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

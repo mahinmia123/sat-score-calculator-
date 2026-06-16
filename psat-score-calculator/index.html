@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSAT Score Calculator 2026 | Free PSAT/NMSQT Score Estimator</title>
+  <meta name="description" content="Calculate your PSAT/NMSQT scaled section scores and National Merit Selection Index instantly. Free, interactive PSAT score estimator built for 2025-2026.">
+  <link rel="canonical" href="https://freesatcalculator.com/psat-score-calculator/">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --bg: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --purple: #7C3AED;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #F8FAFC;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 600px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Hero / Intro Styles */
+    .hero {
+      text-align: center;
+      margin: 1.5rem 0 2rem 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Card Styles */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (min-width: 600px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+    
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #111827;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    /* Form components */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+      color: #374151;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Result Badge / Big display */
+    .result-container {
+      text-align: center;
+      padding: 2rem;
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      margin-top: 1.5rem;
+    }
+    
+    .result-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .result-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    
+    .selection-index-card {
+      background-color: #F5F3FF;
+      border: 1px solid #DDD6FE;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+    
+    .selection-index-val {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.875rem;
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    th {
+      background-color: #F9FAFB;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    tr:hover td {
+      background-color: #F8FAFC;
+    }
+    
+    /* Footer Styles */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F9FAFB;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #9CA3AF;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/">Free SAT Calculator</a>
+      </div>
+      <nav id="nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/" class="active">PSAT Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="hero">
+      <span class="badge" style="background-color: #F5F3FF; color: var(--purple);">Score Scale: 320–1520</span>
+      <h1>Free PSAT Score Calculator (PSAT/NMSQT 2025–2026)</h1>
+      <p>Estimate your PSAT section scores and see if you qualify for National Merit Scholarships using the built-in NMSC Selection Index converter.</p>
+    </div>
+
+    <!-- PSAT Calculator Card -->
+    <div class="card">
+      <h2>PSAT / NMSQT Calculator</h2>
+      
+      <div class="grid-2">
+        <!-- Reading & Writing Section -->
+        <div>
+          <div class="form-group">
+            <label for="psatRw">Reading & Writing Correct (0 to 54)</label>
+            <input type="number" id="psatRw" class="form-control" min="0" max="54" value="45" placeholder="0-54" oninput="calculatePsat()">
+            <span style="font-size: 0.75rem; color: var(--muted);">Count total correct out of 54 across both modules.</span>
+          </div>
+        </div>
+
+        <!-- Math Section -->
+        <div>
+          <div class="form-group">
+            <label for="psatMath">Math Correct (0 to 44)</label>
+            <input type="number" id="psatMath" class="form-control" min="0" max="44" value="38" placeholder="0-44" oninput="calculatePsat()">
+            <span style="font-size: 0.75rem; color: var(--muted);">Count total correct out of 44 across both modules.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-time Result Panel -->
+      <div class="result-container">
+        <div class="result-label">Estimated PSAT / NMSQT Score</div>
+        <div class="result-score" id="psatTotal">1360</div>
+        
+        <div class="grid-2" style="margin-top: 1.5rem;">
+          <div style="background-color: #FFF; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px;">
+            <div class="result-label" style="font-size: 0.75rem;">Reading & Writing</div>
+            <div style="font-size: 1.5rem; font-weight: 700;" id="psatRwResult">680</div>
+            <div style="font-size: 0.7rem; color: var(--muted);">Scale: 160–760</div>
+          </div>
+          <div style="background-color: #FFF; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px;">
+            <div class="result-label" style="font-size: 0.75rem;">Math</div>
+            <div style="font-size: 1.5rem; font-weight: 700;" id="psatMathResult">680</div>
+            <div style="font-size: 0.7rem; color: var(--muted);">Scale: 160–760</div>
+          </div>
+        </div>
+
+        <!-- Selection Index Section -->
+        <div class="selection-index-card">
+          <div class="result-label" style="color: var(--purple); font-weight: 700;">National Merit Selection Index (SI)</div>
+          <div class="selection-index-val" id="psatSelectionIndex">204</div>
+          <p style="font-size: 0.78rem; color: #5B21B6; margin-top: 0.5rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            Calculated as: 2 * (Reading & Writing Score / 10) + (Math Score / 10). Semifinalist state-by-state cutoffs usually range between 207 and 224.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Section -->
+    <div class="card">
+      <h2>PSAT vs. SAT Score Relationship</h2>
+      <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        The PSAT/NMSQT uses a slightly offset scale (320-1520) compared to the SAT (400-1600). The maximum score is capped at 760 for each section on the PSAT, whereas the SAT goes up to 800.
+      </p>
+      <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        A PSAT score of 1300 represents the exact same level of mastery as an SAT score of 1300. The principal difference is that the SAT features additional, highly challenging questions at the upper boundary. If you score a perfect 1520 on the PSAT/NMSQT, it can be projected as a starting ground of roughly 1520 to 1550 on an SAT.
+      </p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>PSAT Total Score</th>
+            <th>Equated National Percentile</th>
+            <th>Projected SAT Target Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: 700;">1460–1520</td>
+            <td>99th Percentile</td>
+            <td style="color: #10B981; font-weight: 600;">1520–1600</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1350–1450</td>
+            <td>96th–98th Percentile</td>
+            <td style="color: #10B981; font-weight: 600;">1400–1510</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1200–1340</td>
+            <td>84th–95th Percentile</td>
+            <td style="color: var(--primary); font-weight: 600;">1250–1390</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">1050–1190</td>
+            <td>56th–83rd Percentile</td>
+            <td style="color: #4B5563; font-weight: 600;">1100–1240</td>
+          </tr>
+          <tr>
+            <td style="font-weight: 700;">Under 1050</td>
+            <td>Below National Average</td>
+            <td style="color: #D97706; font-weight: 600;">Under 1100</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Call to action to convert SAT directly -->
+    <div class="card" style="text-align: center; border-color: #DDD6FE; background-color: #FAF5FF;">
+      <h2 style="color: #6D28D9; border: none; margin-bottom: 0.5rem; font-size: 1.15rem;">Ready to transition to the SAT?</h2>
+      <p style="color: #5B21B6; font-size: 0.925rem; margin-bottom: 1rem;">Use our primary, fully-featured calculator to evaluate your adaptive scores for the actual Digital SAT.</p>
+      <a href="/" class="btn" style="background-color: var(--purple);">Use Free SAT Calculator</a>
+    </div>
+
+  </div>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-percentile-calculator/">Percentile Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+        <a href="/digital-sat-scoring/">Digital SAT Scoring</a>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Free tools for SAT preparation. Not affiliated with College Board®.</p>
+      <p class="footer-text">© 2026 FreeSATCalculator.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function calculatePsat() {
+      // Inputs verification
+      let rwCorrect = parseInt(document.getElementById('psatRw').value);
+      if (isNaN(rwCorrect) || rwCorrect < 0) rwCorrect = 0;
+      if (rwCorrect > 54) { rwCorrect = 54; document.getElementById('psatRw').value = 54; }
+
+      let mathCorrect = parseInt(document.getElementById('psatMath').value);
+      if (isNaN(mathCorrect) || mathCorrect < 0) mathCorrect = 0;
+      if (mathCorrect > 44) { mathCorrect = 44; document.getElementById('psatMath').value = 44; }
+
+      // Calculation models
+      // RW: Scale 160-760. Linear interpolation with raw
+      let rwScore = 160 + (rwCorrect * 11.1);
+      rwScore = Math.max(160, Math.min(760, Math.round(rwScore / 10) * 10));
+
+      // Math: Scale 160-760
+      let mathScore = 160 + (mathCorrect * 13.6);
+      mathScore = Math.max(160, Math.min(760, Math.round(mathScore / 10) * 10));
+
+      const totalScore = rwScore + mathScore;
+
+      // Selection Index
+      const selectionIndex = 2 * (rwScore / 10) + (mathScore / 10);
+
+      // UI updates
+      document.getElementById('psatRwResult').innerText = rwScore;
+      document.getElementById('psatMathResult').innerText = mathScore;
+      document.getElementById('psatTotal').innerText = totalScore;
+      document.getElementById('psatSelectionIndex').innerText = selectionIndex;
+    }
+
+    // Trigger initial load
+    calculatePsat();
+  </script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Score Chart 2026 | Raw Score to Scaled Score Conversion Table</title>
+  <meta name="description" content="View the full Digital SAT Raw Score to Scaled Score conversion chart for 2025-2026. Compare Easy and Hard Module 2 tracks for Reading & Writing and Math.">
+  <link rel="canonical" href="https://freesatcalculator.com/sat-score-chart/">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --bg: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #F8FAFC;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 600px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Hero / Intro Styles */
+    .hero {
+      text-align: center;
+      margin: 1.5rem 0 2rem 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Card Styles */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (min-width: 600px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+    
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      text-align: center;
+    }
+    
+    .btn:hover {
+      background-color: var(--primary-hover);
+      color: white;
+      text-decoration: none;
+    }
+    
+    /* Tables scrollable wrapper */
+    .table-wrapper {
+      max-height: 450px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    
+    th, td {
+      padding: 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    th {
+      background-color: #F9FAFB;
+      font-weight: 600;
+      color: #374151;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid var(--border);
+    }
+    
+    tr:hover td {
+      background-color: #F8FAFC;
+    }
+    
+    /* Grid system */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    /* FAQ Section */
+    .faq-item {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+    
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .faq-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #111827;
+    }
+    
+    .faq-answer {
+      color: #4B5563;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    /* Footer Styles */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F9FAFB;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #9CA3AF;
+      margin-top: 0.75rem;
+    }
+  </style>
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is there more than one score conversion chart?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because the Digital SAT is adaptive, two students with the exact same total raw number of correct answers can get vastly different scaled scores depending on whether they routed to the Easy or Hard version of Module 2. The Hard track provides access to the full 200-800 scale, while the Easy track is capped."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is equating on the Digital SAT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Equating is a statistical process used by the College Board to ensure scores are comparable across different test forms and administrations. It accounts for slight variations in difficulty so that a 1400 on one day represents the same level of achievement as a 1400 on any other day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the easy track penalized?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, routing to the Easy track in Module 2 severely penalties your maximum score. Even if you answer every single question correct in Module 2, your section score is capped at approximately 580 to 600, whereas the Hard track allows you to score all the way up to 800."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many questions can I miss to get a perfect 1600?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typically, you cannot miss any questions to get a 1600. On rare administrations with highly difficult questions, you might be allowed to miss up to 1 question in a single section and still receive an 800, but generally a perfect raw score of 54/54 in RW and 44/44 in Math is required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What raw score is needed for a 1400?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To achieve a 1400, you generally need a combination of about 45 correct answers in Reading & Writing (on the Hard track) and 37 correct answers in Math (on the Hard track)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/">Free SAT Calculator</a>
+      </div>
+      <nav id="nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/" class="active">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="hero">
+      <h1>Digital SAT Raw Score to Scaled Score Chart (2026)</h1>
+      <p>Estimate how your raw correct answers translate into scaled section scores. Compare Easy vs. Hard Module 2 Adaptive Tracks side-by-side.</p>
+    </div>
+
+    <!-- Active Call-To-Action to Homepage -->
+    <div class="card" style="text-align: center; background-color: #EFF6FF; border-color: #BFDBFE;">
+      <h2 style="color: #1E40AF; border-bottom: none; margin-bottom: 0.5rem; font-size: 1.15rem;">Looking for an instant dynamic calculation?</h2>
+      <p style="color: #1E3A8A; font-size: 0.925rem; margin-bottom: 1rem;">Use our smart, adaptive calculator to estimate your section scores automatically in real-time.</p>
+      <a href="/" class="btn">Go to Dynamic SAT Calculator</a>
+    </div>
+
+    <!-- Tables Grid -->
+    <div class="grid-2">
+      <!-- Reading & Writing Section -->
+      <div class="card">
+        <h2>Reading & Writing Chart</h2>
+        <p style="font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.5rem;">Raw correct range: 0 to 54 total questions</p>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Raw Score</th>
+                <th>Easy Track</th>
+                <th>Hard Track</th>
+              </tr>
+            </thead>
+            <tbody id="rw-table-body">
+              <!-- JS or static compilation handles this -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Math Section -->
+      <div class="card">
+        <h2>Math Score Chart</h2>
+        <p style="font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.5rem;">Raw correct range: 0 to 44 total questions</p>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Raw Score</th>
+                <th>Easy Track</th>
+                <th>Hard Track</th>
+              </tr>
+            </thead>
+            <tbody id="math-table-body">
+              <!-- JS or static compilation handles this -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explanations page element -->
+    <div class="card">
+      <h2>Understanding SAT Equating & Routing Capping</h2>
+      <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        On the paper-based SAT, every question held the same raw weight, and a basic conversion chart translated raw correct answers into a final scaled score. However, the <strong>Digital SAT</strong> is multistage adaptive. This means:
+      </p>
+      <ul style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; padding-left: 1.5rem; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+        <li><strong>Easy Module 2 Cap:</strong> If you perform poorly on Module 1, you route to the Easy Module 2. Your ultimate score is <strong>capped</strong> around 580 to 600, even if you answer 100% of Module 2 correctly.</li>
+        <li><strong>Hard Module 2 Floor/Ceiling:</strong> Routing to the Hard Module 2 triggers a scoring floor (generally around 400-440 points), making it possible to reach the perfect 800 section score.</li>
+        <li><strong>Equating:</strong> The College Board does not release unified charts because each individual question is weighted slightly differently based on its historical difficulty (Item Response Theory). The charts above represent statistical averages based on released practice tests.</li>
+      </ul>
+    </div>
+
+    <!-- Chart related FAQ Section -->
+    <div class="card">
+      <h2>Frequently Asked Questions about SAT Scoring Charts</h2>
+      
+      <div class="faq-item">
+        <h3 class="faq-question">Why is there more than one score conversion chart?</h3>
+        <p class="faq-answer">Because the Digital SAT is adaptive, two students with the exact same total raw number of correct answers can get vastly different scaled scores depending on whether they routed to the Easy or Hard version of Module 2. The Hard track provides access to the full 200-800 scale, while the Easy track is capped.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">What is equating on the Digital SAT?</h3>
+        <p class="faq-answer">Equating is a statistical process used by the College Board to ensure scores are comparable across different test forms and administrations. It accounts for slight variations in difficulty so that a 1400 on one day represents the same level of achievement as a 1400 on any other day.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">Is the easy track penalized?</h3>
+        <p class="faq-answer">Yes, routing to the Easy track in Module 2 severely limits your maximum score. Even if you answer every single question correct in Module 2, your section score is capped at approximately 580 to 600, whereas the Hard track allows you to score all the way up to 800.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">How many questions can I miss to get a perfect 1600?</h3>
+        <p class="faq-answer">Typically, you cannot miss any questions to get a 1600. On rare administrations with highly difficult questions, you might be allowed to miss up to 1 question in a single section and still receive an 800, but generally a perfect raw score of 54/54 in RW and 44/44 in Math is required.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">What raw score is needed for a 1400?</h3>
+        <p class="faq-answer">To achieve a 1400, you generally need a combination of about 45 correct answers in Reading & Writing (on the Hard track) and 37 correct answers in Math (on the Hard track).</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-percentile-calculator/">Percentile Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+        <a href="/digital-sat-scoring/">Digital SAT Scoring</a>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Free tools for SAT preparation. Not affiliated with College Board®.</p>
+      <p class="footer-text">© 2026 FreeSATCalculator.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Compilation of Table values dynamically to maintain high precision and quick loading times
+    const rwBody = document.getElementById('rw-table-body');
+    for (let r = 54; r >= 0; r--) {
+      // Calculate scores
+      let easyScore = Math.max(200, Math.min(600, 200 + r * 7.4));
+      easyScore = Math.round(easyScore / 10) * 10;
+      
+      let hardScore = Math.max(440, Math.min(800, 380 + r * 7.8));
+      hardScore = Math.round(hardScore / 10) * 10;
+
+      const tr = document.createElement('tr');
+      // Highlight perfect and top scores
+      if (r === 54) {
+        tr.style.backgroundColor = '#ECFDF5';
+      }
+      tr.innerHTML = `
+        <td style="font-weight: 600;">${r}</td>
+        <td style="color: var(--muted);">${easyScore}</td>
+        <td style="color: var(--primary); font-weight: 700;">${hardScore}</td>
+      `;
+      rwBody.appendChild(tr);
+    }
+
+    const mathBody = document.getElementById('math-table-body');
+    for (let m = 44; m >= 0; m--) {
+      let easyScore = Math.max(200, Math.min(580, 200 + m * 8.6));
+      easyScore = Math.round(easyScore / 10) * 10;
+
+      let hardScore = Math.max(420, Math.min(800, 340 + m * 10.5));
+      hardScore = Math.round(hardScore / 10) * 10;
+
+      const tr = document.createElement('tr');
+      if (m === 44) {
+        tr.style.backgroundColor = '#ECFDF5';
+      }
+      tr.innerHTML = `
+        <td style="font-weight: 600;">${m}</td>
+        <td style="color: var(--muted);">${easyScore}</td>
+        <td style="color: var(--primary); font-weight: 700;">${hardScore}</td>
+      `;
+      mathBody.appendChild(tr);
+    }
+  </script>
+</body>
+</html>

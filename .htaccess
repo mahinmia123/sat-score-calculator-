@@ -1,0 +1,39 @@
+# Force HTTPS redirection
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Ensure trailing slashes on clean directory requests
+# If a directory exists, append the trailing slash
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !(.*)/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# If an index.html file exists in the directory, auto-resolve it
+# This enables neat, clean relative roots
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# Custom 404 error redirect pointing directly to the root homepage
+ErrorDocument 404 /index.html
+
+# Gzip compression for static text assets
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/xml
+</IfModule>
+
+# Browser caching instructions for high-performance score calculations
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    
+    # Short expires for HTML pages to ensure tool updates propagate
+    ExpiresByType text/html "access plus 1 day"
+    
+    # Leverage longer expiry for stylesheets and layouts
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType text/javascript "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>

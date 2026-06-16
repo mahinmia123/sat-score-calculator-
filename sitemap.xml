@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main SAT Calculator Homepage -->
+  <url>
+    <loc>https://freesatcalculator.com/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <!-- SAT Score Chart Table page -->
+  <url>
+    <loc>https://freesatcalculator.com/sat-score-chart/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- PSAT Score Calculator -->
+  <url>
+    <loc>https://freesatcalculator.com/psat-score-calculator/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- SAT Percentile Calculator -->
+  <url>
+    <loc>https://freesatcalculator.com/sat-percentile-calculator/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- SAT Superscore Calculator -->
+  <url>
+    <loc>https://freesatcalculator.com/sat-superscore-calculator/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Is My SAT Score Good Range reference list -->
+  <url>
+    <loc>https://freesatcalculator.com/is-my-sat-score-good/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Digital SAT Scoring Adaptivity guide -->
+  <url>
+    <loc>https://freesatcalculator.com/digital-sat-scoring/</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

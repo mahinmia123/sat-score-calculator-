@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How is the Digital SAT Scored? Adaptive Scoring Explained (2026)</title>
+  <meta name="description" content="An in-depth 2026 guide explaining how the adaptive Digital SAT is scored. Understand Module 1 routing, Item Response Theory (IRT), and College Board equating.">
+  <link rel="canonical" href="https://freesatcalculator.com/digital-sat-scoring/">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --bg: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #F8FAFC;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 600px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Hero / Intro Styles */
+    .hero {
+      text-align: center;
+      margin: 1.5rem 0 2.5rem 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    
+    /* Card / Content Block Styles */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (min-width: 600px) {
+      .card {
+        padding: 2.5rem;
+      }
+    }
+    
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    .card h2:first-of-type {
+      margin-top: 0;
+    }
+    
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .card p {
+      color: #374151;
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.65;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .info-callout {
+      border-left: 4px solid var(--primary);
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      background-color: #F8FAFC;
+      padding: 1rem 1rem 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Process Flow diagram panels */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    
+    @media (min-width: 600px) {
+      .flow-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .flow-panel {
+      border: 1px solid var(--border);
+      background-color: #FFF;
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    
+    .flow-panel-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer Styles */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F9FAFB;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #9CA3AF;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/">Free SAT Calculator</a>
+      </div>
+      <nav id="nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="hero">
+      <span class="badge">In-Depth Guide 2026</span>
+      <h1>How the Digital SAT is Scored — Adaptive Modules Explained</h1>
+      <p>Demystifying multistage adaptive testing, Module 1-and-2 routing metrics, Item Response Theory, statistical equating models, and when to expect your scores.</p>
+    </div>
+
+    <!-- Long-form contents card -->
+    <div class="card" id="article-body">
+      
+      <h2>1. The Architecture of Multistage Adaptive Testing</h2>
+      <p>
+        The introduction of the Digital SAT marked a dramatic departure from the traditional paper-and-pencil format. On the paper exam, every test taker faced identical questions, and the score was generated via a simple linear conversion of total right answers. The <strong>Digital SAT</strong>, however, operates as a <strong>multistage adaptive test (MST)</strong>.
+      </p>
+      <p>
+        Under the adaptive framework, each of the two main sections—Reading & Writing and Math—is divided into two separate, self-contained sub-units called <strong>Modules</strong>. 
+      </p>
+      
+      <div class="info-callout">
+        <p style="font-weight: 700; margin-bottom: 0.25rem; color: #1E3A8A;">The Section Breakdown</p>
+        <p style="font-size: 0.9rem; margin-bottom: 0; color: #1E40AF;">
+          <strong>Reading & Writing:</strong> 54 total questions (27 in Module 1, 27 in Module 2). Testing time: 64 minutes.<br>
+          <strong>Math:</strong> 44 total questions (22 in Module 1, 22 in Module 2). Testing time: 70 minutes.
+        </p>
+      </div>
+
+      <p>
+        Your journey begins in Module 1, which contains a broad mix of easy, medium, and difficult questions. Your performance in this module behaves as a routing gate. Depending on how many questions you answer correctly in Module 1, the test delivery software dynamically determines whether you receive an <strong>Easy</strong> or <strong>Hard</strong> version of Module 2.
+      </p>
+
+      <h2>2. Module 1 to Module 2 Routing Thresholds</h2>
+      <p>
+        The decision of which Module 2 track you receive is determined on a strict raw score performance cutoff. Because different test sessions utilize slightly different test forms, these cutoffs can fluctuate marginally, but general thresholds are highly consistent.
+      </p>
+      
+      <div class="flow-grid">
+        <div class="flow-panel">
+          <div class="flow-panel-title" style="color: #059669;">
+            <span>✓</span> Reading & Writing Routing
+          </div>
+          <p style="font-size: 0.875rem; color: #4B5563;">
+            Module 1 contains 27 questions.<br>
+            • <strong>Hard Module 2:</strong> Requires answering **15 or more** questions correctly (55%+).<br>
+            • <strong>Easy Module 2:</strong> Activated if you answer **14 or fewer** questions correctly.
+          </p>
+        </div>
+        <div class="flow-panel">
+          <div class="flow-panel-title" style="color: #3B82F6;">
+            <span>✦</span> Math Section Routing
+          </div>
+          <p style="font-size: 0.875rem; color: #4B5563;">
+            Module 1 contains 22 questions.<br>
+            • <strong>Hard Module 2:</strong> Requires answering **13 or more** questions correctly (59%+).<br>
+            • <strong>Easy Module 2:</strong> Activated if you answer **12 or fewer** questions correctly.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        Routing is calculated independently for each of the two sections. For example, you could easily qualify for the Hard Track in Math while receiving the Easy Track in Reading & Writing, depending entirely on your relative performance on the respective Module 1s.
+      </p>
+
+      <h2>3. The "Easy Track" Capping Penalty</h2>
+      <p>
+        The most critical consequence of adaptive scoring is the score limitation applied to the Easy Track. Because the questions in the Easy Module 2 are statistically less demanding, they cannot earn the same maximum weight on the standardized 200-800 scale.
+      </p>
+      <p>
+        If you are routed to the Easy Track in Module 2, your final section score is <strong>capped</strong>. Even if you answer every single question correct in Module 2, your section score cannot exceed approximately **580 to 600**. 
+      </p>
+      <p>
+        Conversely, routing to the Hard Track automatically raises your score floor. Scoring 0 correct on the Hard Module 2 will still generally net you a score of approximately **400 to 440**, while providing a ceiling that goes up to a perfect **800**.
+      </p>
+
+      <h2>4. Item Response Theory (IRT) and Scoring Weights</h2>
+      <p>
+        Unlike paper tests where all questions carry equal points, the Digital SAT relies on <strong>Item Response Theory (IRT)</strong>. IRT is a psychometric framework that scores students based on three distinct parameters for each question:
+      </p>
+      <ul style="padding-left: 1.5rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; color: #374151; font-size: 0.95rem;">
+        <li><strong>Difficulty:</strong> Harder questions contribute more points toward your final scaled score, while easier questions contribute fewer points.</li>
+        <li><strong>Discrimination:</strong> Measures how effectively the question distinguishes between high-ability and lower-ability students.</li>
+        <li><strong>Guessing Parameter:</strong> Adjusts for the probability that a student guessed the correct answer by chance.</li>
+      </ul>
+      <p>
+        Because of IRT, the College Board does not provide a simple "raw-to-scaled score conversion table." Two students who both answer exactly 40 out of 54 questions correct in Reading & Writing can receive slightly different final scores if one student answered more highly-weighted, difficult questions.
+      </p>
+
+      <h2>5. Equating and Raw Score Standardization</h2>
+      <p>
+        Equating is the statistical model used to calibrate scores across different test administrations and dates. The College Board releases multiple distinct test booklets over a testing cycle. Some booklets might be slightly more difficult or slightly easier.
+      </p>
+      <p>
+        To ensure fairness, the raw scores from easier booklets are adjusted downwards, while scores from more difficult booklets are adjusted upwards. This ensures that a scaled score of 1350 achieved in August represents the exact same absolute aptitude metric as a 1350 scored in October or December.
+      </p>
+
+      <h2>6. Official Digital SAT Score Release Timeline</h2>
+      <p>
+        Under the old paper-and-pencil model, students frequently had to wait up to 4-6 weeks for scan sheets to be compiled and validated. Because the new exam is fully digital, the processing timeline is substantially accelerated.
+      </p>
+      <p>
+        For standard weekend administrations, official scores are generally released in the student's College Board dashboard exactly <strong>13 to 14 days</strong> after the test date, usually on a Friday morning. 
+      </p>
+      <p>
+        For school day administrations (tests run on weekdays directly inside secondary schools), the release timeline is slightly longer, usually taking <strong>3 to 4 weeks</strong> for school counselors to release the scores to students.
+      </p>
+    </div>
+
+    <!-- Active CTA back to calculator -->
+    <div class="card" style="text-align: center; background-color: #EFF6FF; border-color: #BFDBFE;">
+      <h2 style="color: #1E40AF; border-bottom: none; margin-bottom: 0.5rem; font-size: 1.15rem;">Ready to model your adaptive targets?</h2>
+      <p style="color: #1E3A8A; font-size: 0.925rem; margin-bottom: 1rem;">Use our dynamic score estimator to see how different routing tracks affect your ultimate SAT totals.</p>
+      <a href="/" class="btn">Launch SAT Score Tool</a>
+    </div>
+
+  </div>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-percentile-calculator/">Percentile Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+        <a href="/digital-sat-scoring/">Digital SAT Scoring</a>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Free tools for SAT preparation. Not affiliated with College Board®.</p>
+      <p class="footer-text">© 2026 FreeSATCalculator.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

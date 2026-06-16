@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Superscore Calculator 2026 | Calculate Your SAT Superscore</title>
+  <meta name="description" content="Calculate your highest SAT superscore across up to 4 test attempts. Learn which universities accept superscoring and how to leverage it for college admissions.">
+  <link rel="canonical" href="https://freesatcalculator.com/sat-superscore-calculator/">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --bg: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #10B981;
+      --amber: #D97706;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: #F8FAFC;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    
+    a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Header Styles */
+    header {
+      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    @media (min-width: 600px) {
+      .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+    
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo a {
+      color: inherit;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    
+    nav a:hover, nav a.active {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    
+    /* Hero / Intro Styles */
+    .hero {
+      text-align: center;
+      margin: 1.5rem 0 2rem 0;
+    }
+    
+    .hero h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: #111827;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Card Styles */
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (min-width: 600px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+    
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #111827;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    
+    /* Form components */
+    .form-group {
+      margin-bottom: 0px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: #4B5563;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Calculator Rows */
+    .test-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    
+    .test-row:last-of-type {
+      border-bottom: none;
+    }
+    
+    @media (min-width: 480px) {
+      .test-row {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+    
+    .row-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Result Badge / Big display */
+    .result-container {
+      text-align: center;
+      padding: 2rem;
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      margin-top: 1.5rem;
+    }
+    
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    @media (min-width: 480px) {
+      .result-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .result-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    
+    .result-score {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .sub-result-score {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1F2937;
+    }
+    
+    .result-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    
+    /* Footer Styles */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #F9FAFB;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    .footer-text {
+      font-size: 0.8125rem;
+      color: #9CA3AF;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header id="header">
+    <div class="header-container">
+      <div class="logo">
+        <a href="/">Free SAT Calculator</a>
+      </div>
+      <nav id="nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-superscore-calculator/" class="active">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <div class="hero">
+      <h1>SAT Superscore Calculator (Up to 4 Test Dates)</h1>
+      <p>Combine your top Reading & Writing and Math scores across multiple test attempts to find your high-potential superscore instantly.</p>
+    </div>
+
+    <!-- Superscore Calculator Tool -->
+    <div class="card">
+      <h2>Your Test Administrations</h2>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem;">
+        Enter your individual scores for up to four test attempts below. Leave unused attempts as zero or blank. The system automatically pulls your highest scores to compute your ultimate superscore.
+      </p>
+
+      <div>
+        <!-- Attempt 1 -->
+        <div class="test-row">
+          <div class="row-title">Test Attempt 1</div>
+          <div class="form-group">
+            <label for="rw1">Reading & Writing</label>
+            <input type="number" id="rw1" class="form-control" min="200" max="800" value="620" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+          <div class="form-group">
+            <label for="math1">Math Score</label>
+            <input type="number" id="math1" class="form-control" min="200" max="800" value="680" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+        </div>
+
+        <!-- Attempt 2 -->
+        <div class="test-row">
+          <div class="row-title">Test Attempt 2</div>
+          <div class="form-group">
+            <label for="rw2">Reading & Writing</label>
+            <input type="number" id="rw2" class="form-control" min="200" max="800" value="670" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+          <div class="form-group">
+            <label for="math2">Math Score</label>
+            <input type="number" id="math2" class="form-control" min="200" max="800" value="640" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+        </div>
+
+        <!-- Attempt 3 -->
+        <div class="test-row">
+          <div class="row-title">Test Attempt 3</div>
+          <div class="form-group">
+            <label for="rw3">Reading & Writing</label>
+            <input type="number" id="rw3" class="form-control" min="200" max="800" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+          <div class="form-group">
+            <label for="math3">Math Score</label>
+            <input type="number" id="math3" class="form-control" min="200" max="800" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+        </div>
+
+        <!-- Attempt 4 -->
+        <div class="test-row">
+          <div class="row-title">Test Attempt 4</div>
+          <div class="form-group">
+            <label for="rw4">Reading & Writing</label>
+            <input type="number" id="rw4" class="form-control" min="200" max="800" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+          <div class="form-group">
+            <label for="math4">Math Score</label>
+            <input type="number" id="math4" class="form-control" min="200" max="800" placeholder="200-800" oninput="calculateSuperscore()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-time Result Output panel -->
+      <div class="result-container">
+        <div class="result-label">Your Highest Math & RW Combined (Superscore)</div>
+        <div class="result-score" id="superResult">1350</div>
+        <span class="badge" id="superBadge" style="background-color: #ECFDF5; color: #047857; font-size: 0.875rem; padding: 0.4rem 1rem;">
+          Superscore Gain: +50 Points!
+        </span>
+
+        <div class="result-grid">
+          <div class="result-box">
+            <div class="result-label">Top Reading & Writing</div>
+            <div class="sub-result-score" id="maxRw">670</div>
+            <div style="font-size: 0.72rem; color: var(--muted); margin-top: 4px;">from Attempt 2</div>
+          </div>
+          <div class="result-box">
+            <div class="result-label">Top Math Score</div>
+            <div class="sub-result-score" id="maxMath">680</div>
+            <div style="font-size: 0.72rem; color: var(--muted); margin-top: 4px;">from Attempt 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explanation Page content -->
+    <div class="card">
+      <h2>What is an SAT Superscore?</h2>
+      <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        An <strong>SAT Superscore</strong> is a composite score compiled by adding together your single highest Reading & Writing section score and your single highest Math section score across multiple official test dates.
+      </p>
+      <p style="color: #4B5563; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+        Admissions officers at over 70% of leading colleges and universities policy accept superscoring. Instead of evaluating your scores from one single date, they combine your sectional highlights, which gives you a strong competitive advantage.
+      </p>
+      
+      <div style="border-left: 4px solid var(--primary); padding-left: 1rem; margin: 1.5rem 0;">
+        <p style="font-weight: 700; color: #111827; margin-bottom: 0.25rem;">Pro Tip: Plan Your Testing Focus</p>
+        <p style="color: #4B5563; font-size: 0.9rem; line-height: 1.5;">
+          If you plan to take the SAT multiple times, you can dynamically focus your study preparation. For example, if you achieve your target Math score on Attempt 1, you can dedicate your study for Attempt 2 primarily to Reading & Writing.
+        </p>
+      </div>
+
+      <h2 style="font-size: 1.15rem; margin-top: 1.5rem; margin-bottom: 0.75rem;">Major Colleges That Superscore the SAT</h2>
+      <p style="color: #4B5563; font-size: 0.925rem; margin-bottom: 0.75rem;">Here is a representative sample of popular top-tier universities that accept student superscores:</p>
+      
+      <ul style="color: #4B5563; font-size: 0.925rem; line-height: 1.5; padding-left: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+        <li>Boston University</li>
+        <li>Cornell University</li>
+        <li>Duke University</li>
+        <li>Harvard University</li>
+        <li>New York University (NYU)</li>
+        <li>Stanford University</li>
+        <li>University of Southern California (USC)</li>
+        <li>Yale University</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-nav">
+        <a href="/">Free SAT Calculator</a>
+        <a href="/sat-score-chart/">SAT Score Chart</a>
+        <a href="/psat-score-calculator/">PSAT Calculator</a>
+        <a href="/sat-percentile-calculator/">Percentile Calculator</a>
+        <a href="/sat-superscore-calculator/">Superscore Calculator</a>
+        <a href="/is-my-sat-score-good/">Is My Score Good?</a>
+        <a href="/digital-sat-scoring/">Digital SAT Scoring</a>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Free tools for SAT preparation. Not affiliated with College Board®.</p>
+      <p class="footer-text">© 2026 FreeSATCalculator.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function calculateSuperscore() {
+      // Arrays to gather scores
+      const rws = [];
+      const maths = [];
+      const dates = ['Attempt 1', 'Attempt 2', 'Attempt 3', 'Attempt 4'];
+
+      // Extract valid scores or zero
+      for (let i = 1; i <= 4; i++) {
+        let rw = parseInt(document.getElementById('rw' + i).value);
+        let math = parseInt(document.getElementById('math' + i).value);
+
+        // Sanity thresholds
+        if (!isNaN(rw) && rw >= 200) {
+          if (rw > 800) { rw = 800; document.getElementById('rw' + i).value = 800; }
+          rws.push({ val: Math.round(rw / 10) * 10, index: i });
+        }
+        if (!isNaN(math) && math >= 200) {
+          if (math > 800) { math = 800; document.getElementById('math' + i).value = 800; }
+          maths.push({ val: Math.round(math / 10) * 10, index: i });
+        }
+      }
+
+      // Isolate maximum values
+      let maxRwObj = { val: 0, index: 1 };
+      let maxMathObj = { val: 0, index: 1 };
+      let singleBestTotal = 0;
+
+      // Calculate max individual scores
+      rws.forEach(item => {
+        if (item.val > maxRwObj.val) maxRwObj = item;
+      });
+      maths.forEach(item => {
+        if (item.val > maxMathObj.val) maxMathObj = item;
+      });
+
+      // Calculate the single best total on any individual attempt for reference
+      for (let i = 1; i <= 4; i++) {
+        const rwInput = parseInt(document.getElementById('rw' + i).value) || 0;
+        const mathInput = parseInt(document.getElementById('math' + i).value) || 0;
+        if (rwInput >= 200 && mathInput >= 200) {
+          const total = Math.round(rwInput/10)*10 + Math.round(mathInput/10)*10;
+          if (total > singleBestTotal) singleBestTotal = total;
+        }
+      }
+
+      // Default fallback
+      const finalRw = maxRwObj.val || 200;
+      const finalMath = maxMathObj.val || 200;
+      const finalSuper = finalRw + finalMath;
+
+      // Calculate the point gain
+      const gain = Math.max(0, finalSuper - singleBestTotal);
+
+      // Display in UI
+      document.getElementById('maxRw').innerText = finalRw;
+      document.getElementById('maxMath').innerText = finalMath;
+      document.getElementById('superResult').innerText = finalSuper;
+
+      const badge = document.getElementById('superBadge');
+      if (gain > 0 && singleBestTotal > 0) {
+        badge.style.display = 'inline-block';
+        badge.innerText = 'Superscore Gain: +' + gain + ' Points!';
+        badge.style.backgroundColor = '#ECFDF5';
+        badge.style.color = '#047857';
+      } else {
+        badge.style.display = 'inline-block';
+        badge.innerText = 'No superscore gain yet';
+        badge.style.backgroundColor = '#F1F5F9';
+        badge.style.color = '#475569';
+      }
+    }
+
+    // Trigger initial calculations
+    calculateSuperscore();
+  </script>
+</body>
+</html>
